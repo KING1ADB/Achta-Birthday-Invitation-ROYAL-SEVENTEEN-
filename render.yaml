@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: royal-seventeen
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    healthCheckPath: /api/health
+    disk:
+      name: royal-seventeen-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: STORAGE_DIR
+        value: /data
+      - key: WORKBOOK_TIMEZONE
+        value: Africa/Douala
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: SEED_SAMPLE_DATA
+        value: "true"
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_DISPLAY_NAME
+        value: Achta
+      - key: PUBLIC_BASE_URL
+        sync: false
+      - key: TOKEN_PEPPER
+        sync: false
+      - key: LINK_ENCRYPTION_KEY
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false

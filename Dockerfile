@@ -34,12 +34,12 @@ RUN useradd --create-home --shell /bin/bash appuser \
     && mkdir -p /data/backups /data/secrets /data/uploads \
     && chown -R appuser:appuser /app /data
 
-USER appuser
 VOLUME ["/data"]
 EXPOSE 8000
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
-  CMD curl -fsS http://127.0.0.1:8000/api/health || exit 1
+  CMD sh -c 'curl -fsS "http://127.0.0.1:${PORT:-8000}/api/health" || exit 1'
 
-# Single worker ensures coordinated, serialised access to Birthday_Management.xlsx
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1", "--proxy-headers"]
+# Ensure mounted persistent volumes (e.g. Render /data disk) are writable by appuser, then drop privileges.
+# Single worker ensures coordinated, serialised access to Birthday_Management.xlsx.
+CMD ["sh", "-c", "mkdir -p \"${STORAGE_DIR:-/data}/backups\" \"${STORAGE_DIR:-/data}/secrets\" \"${STORAGE_DIR:-/data}/uploads\" && chown -R appuser:appuser \"${STORAGE_DIR:-/data}\" && exec runuser -u appuser -- uvicorn app.main:app --host 0.0.0.0 --port \"${PORT:-8000}\" --workers 1 --proxy-headers"]
