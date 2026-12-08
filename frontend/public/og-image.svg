@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07162F"/>
+      <stop offset="50%" stop-color="#002366"/>
+      <stop offset="100%" stop-color="#0B2E78"/>
+    </linearGradient>
+    <linearGradient id="foil" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E7EBF2"/>
+      <stop offset="35%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#C0C0C0"/>
+      <stop offset="100%" stop-color="#E7EBF2"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#navy)"/>
+  <path d="M-80,140 C220,40 420,260 760,120 C980,30 1120,90 1280,40 L1280,0 L-80,0 Z" fill="#0F52BA" opacity="0.32"/>
+  <path d="M-80,540 C240,420 520,620 880,480 C1050,415 1160,460 1280,420 L1280,630 L-80,630 Z" fill="#0F52BA" opacity="0.28"/>
+  <path d="M-40,165 C260,65 440,285 780,145 C1000,55 1140,115 1260,65" fill="none" stroke="url(#foil)" stroke-width="2" opacity="0.55"/>
+  <path d="M-40,515 C260,405 540,595 900,455 C1060,395 1170,435 1260,400" fill="none" stroke="url(#foil)" stroke-width="1.6" opacity="0.45"/>
+  <rect x="44" y="44" width="1112" height="542" rx="10" fill="none" stroke="url(#foil)" stroke-width="1.5" opacity="0.5"/>
+  <text x="600" y="250" text-anchor="middle" font-family="Georgia, serif" font-size="140" font-weight="400" fill="url(#foil)" letter-spacing="8">17</text>
+  <text x="600" y="340" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#FFFFFF" letter-spacing="10">ROYAL SEVENTEEN</text>
+  <text x="600" y="395" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#E7EBF2" letter-spacing="6" opacity="0.85">A CELEBRATION IN BLUE &amp; SILVER</text>
+</svg>

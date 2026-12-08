@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@theme {
+  --color-royal: #002366;
+  --color-navy: #07162F;
+  --color-sapphire: #0F52BA;
+  --color-silver: #C0C0C0;
+  --color-platinum: #E7EBF2;
+  --color-pearl: #F7F9FC;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Montserrat", system-ui, -apple-system, sans-serif;
+  --font-script: "Pinyon Script", "Cormorant Garamond", cursive;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-navy);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-script {
+    font-family: var(--font-script);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-sapphire);
+    outline-offset: 2px;
+  }
+}
+
+/* Metallic silver foil text and borders */
+.silver-foil-text {
+  background: linear-gradient(
+    135deg,
+    #b5bcc8 0%,
+    #ffffff 24%,
+    #c0c0c0 48%,
+    #f3f6fb 72%,
+    #9ca6b8 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.silver-foil-dark-text {
+  background: linear-gradient(
+    135deg,
+    #07162f 0%,
+    #002366 35%,
+    #0f52ba 65%,
+    #002366 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.silver-hairline {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(192, 192, 192, 0.35) 18%,
+    rgba(255, 255, 255, 0.95) 50%,
+    rgba(192, 192, 192, 0.35) 82%,
+    transparent 100%
+  );
+}
+
+.silver-hairline-dark {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 35, 102, 0.14) 20%,
+    rgba(192, 192, 192, 0.95) 50%,
+    rgba(0, 35, 102, 0.14) 80%,
+    transparent 100%
+  );
+}
+
+.silver-border-card {
+  position: relative;
+  border: 1px solid rgba(192, 192, 192, 0.6);
+  box-shadow:
+    0 20px 60px -20px rgba(7, 22, 47, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.wax-seal-surface {
+  background: radial-gradient(
+    circle at 32% 28%,
+    #ffffff 0%,
+    #e7ebf2 24%,
+    #c0c0c0 54%,
+    #8d96a6 82%,
+    #667085 100%
+  );
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.48),
+    inset 0 2px 4px rgba(255, 255, 255, 0.9),
+    inset 0 -3px 6px rgba(7, 22, 47, 0.35);
+}
+
+.envelope-paper {
+  background:
+    radial-gradient(circle at 20% 15%, rgba(15, 82, 186, 0.36), transparent 55%),
+    radial-gradient(circle at 80% 85%, rgba(7, 22, 47, 0.65), transparent 60%),
+    linear-gradient(150deg, #0b2d75 0%, #002366 48%, #07162f 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
