@@ -58,7 +58,26 @@ def _seed_initial_data(data: Data, tokens: TokenService, seed_sample: bool) -> N
             rsvp_status=C.RSVP_PENDING,
             plus_one_status=C.PLUS_PENDING,
             last_updated_at=now,
-            admin_notes="Sample invitation for review and testing. Excluded from production statistics.",
+            admin_notes="Sample invitation (+1 allowed) for review and testing. Excluded from production statistics.",
+            is_active=True,
+            is_test=True,
+        )
+    )
+    sample_solo_token = tokens.generate()
+    data.guests.append(
+        Guest(
+            guest_id=data.next_guest_id(),
+            title="Mr",
+            full_name="Daniel Example",
+            phone_number="+237690000001",
+            plus_one_allowed=False,
+            token_hash=tokens.hash(sample_solo_token),
+            link_encrypted=tokens.encrypt(sample_solo_token),
+            invitation_status=C.INV_NOT_SENT,
+            rsvp_status=C.RSVP_PENDING,
+            plus_one_status=C.PLUS_NA,
+            last_updated_at=now,
+            admin_notes="Second sample invitation (solo guest, no +1) for testing. Excluded from production statistics.",
             is_active=True,
             is_test=True,
         )
