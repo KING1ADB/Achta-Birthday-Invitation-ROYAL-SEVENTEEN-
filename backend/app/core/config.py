@@ -111,11 +111,18 @@ def _load_or_create_dev_secrets(secrets_dir: Path) -> dict[str, str]:
 def load_settings() -> Settings:
     env = os.environ.get("APP_ENV", "development").strip().lower()
     storage_dir = Path(os.environ.get("STORAGE_DIR") or (PROJECT_DIR / "storage")).resolve()
+    public_base_url = (
+        os.environ.get("PUBLIC_BASE_URL")
+        or os.environ.get("RENDER_EXTERNAL_URL")
+        or (f"https://{os.environ['RAILWAY_PUBLIC_DOMAIN']}" if os.environ.get("RAILWAY_PUBLIC_DOMAIN") else "")
+        or "http://localhost:8000"
+    ).rstrip("/")
+
     s = Settings(
         environment=env,
         storage_dir=storage_dir,
         frontend_dist=Path(os.environ.get("FRONTEND_DIST") or (PROJECT_DIR / "frontend" / "dist")).resolve(),
-        public_base_url=os.environ.get("PUBLIC_BASE_URL", "http://localhost:8000").rstrip("/"),
+        public_base_url=public_base_url,
         workbook_timezone=os.environ.get("WORKBOOK_TIMEZONE", "Africa/Douala"),
         cors_origins=_env_list("CORS_ORIGINS", []),
         cookie_secure=_env_bool("COOKIE_SECURE", env == "production"),
