@@ -721,8 +721,8 @@ class EventService:
                 description=clean_text(body.description, 600, multiline=True),
                 estimated_price=body.estimated_price,
                 currency=clean_text(body.currency, 8).upper() or "XAF",
-                image_url=clean_text(body.image_url, 500),
-                purchase_url=clean_text(body.purchase_url, 500),
+                image_url=clean_text(body.image_url, 2000),
+                purchase_url=clean_text(body.purchase_url, 2000),
                 priority=body.priority,
                 display_order=(max((w.display_order for w in data.wishlist), default=0) + 10),
                 availability=body.availability,
@@ -742,7 +742,8 @@ class EventService:
             fields = body.model_dump(exclude_unset=True)
             for key in ("name", "category", "description", "image_url", "purchase_url"):
                 if key in fields and fields[key] is not None:
-                    setattr(item, key, clean_text(fields[key], 600 if key == "description" else 500, multiline=key == "description"))
+                    limit = 2000 if key in ("image_url", "purchase_url") else (600 if key == "description" else 120)
+                    setattr(item, key, clean_text(fields[key], limit, multiline=key == "description"))
             if "currency" in fields and body.currency is not None:
                 item.currency = clean_text(body.currency, 8).upper()
             if body.clear_price:

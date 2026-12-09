@@ -3,10 +3,27 @@
 from __future__ import annotations
 
 from typing import Literal
+from urllib.parse import parse_qs, urlparse
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 UUID_PATTERN = r"^[A-Za-z0-9-]{8,64}$"
+
+
+def _unwrap_image_search_url(url: str) -> str:
+    """If a user pastes a Bing/Google Images search link, extract the direct image URL."""
+    parsed = urlparse(url)
+    host = (parsed.hostname or "").lower()
+    qs = parse_qs(parsed.query)
+    if "bing.com" in host and "mediaurl" in qs:
+        inner = qs["mediaurl"][0]
+        if inner.lower().startswith("https://"):
+            return inner
+    if "google." in host and "imgurl" in qs:
+        inner = qs["imgurl"][0]
+        if inner.lower().startswith("https://"):
+            return inner
+    return url
 
 
 class StrictModel(BaseModel):
@@ -83,8 +100,8 @@ class WishItemCreate(StrictModel):
     description: str = Field(default="", max_length=600)
     estimated_price: float | None = Field(default=None, ge=0, le=1_000_000_000)
     currency: str = Field(default="XAF", max_length=8)
-    image_url: str = Field(default="", max_length=500)
-    purchase_url: str = Field(default="", max_length=500)
+    image_url: str = Field(default="", max_length=2000)
+    purchase_url: str = Field(default="", max_length=2000)
     priority: Literal["High", "Medium", "Low"] = "Medium"
     availability: Literal["Available", "Reserved", "Received"] = "Available"
     is_visible: bool = True
@@ -94,7 +111,7 @@ class WishItemCreate(StrictModel):
     def _https_only(cls, v: str) -> str:
         if v and not v.lower().startswith("https://"):
             raise ValueError("Links must start with https://")
-        return v
+        return _unwrap_image_search_url(v) if v else v
 
 
 class WishItemUpdate(StrictModel):
@@ -104,8 +121,8 @@ class WishItemUpdate(StrictModel):
     estimated_price: float | None = Field(default=None, ge=0, le=1_000_000_000)
     clear_price: bool = False
     currency: str | None = Field(default=None, max_length=8)
-    image_url: str | None = Field(default=None, max_length=500)
-    purchase_url: str | None = Field(default=None, max_length=500)
+    image_url: str | None = Field(default=None, max_length=2000)
+    purchase_url: str | None = Field(default=None, max_length=2000)
     priority: Literal["High", "Medium", "Low"] | None = None
     availability: Literal["Available", "Reserved", "Received"] | None = None
     is_visible: bool | None = None
@@ -115,7 +132,7 @@ class WishItemUpdate(StrictModel):
     def _https_only(cls, v: str | None) -> str | None:
         if v and not v.lower().startswith("https://"):
             raise ValueError("Links must start with https://")
-        return v
+        return _unwrap_image_search_url(v) if v else v
 
 
 class WishReorder(StrictModel):
