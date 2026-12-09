@@ -1,8 +1,8 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router";
 import { ArrowLeft, ExternalLink, Gift, Lock, Sparkles } from "lucide-react";
-import { AgateBackdrop } from "../components/AgateBackdrop";
 import { SilverDivider } from "../components/SilverDivider";
+import agateHero from "../assets/luxury/agate-hero.webp";
 import { ApiError, publicApi } from "../services/api";
 import type { PublicWishlistResponse } from "../types/api";
 
@@ -70,7 +70,13 @@ export const WishlistPage: React.FC = () => {
     <div className="min-h-screen bg-[#E7EBF2] pb-16">
       {/* Header */}
       <header className="relative overflow-hidden bg-[#07162F] px-5 pb-14 pt-8 text-white">
-        <AgateBackdrop variant="hero" className="absolute inset-0 h-full w-full" />
+        <img
+          src={agateHero}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-left"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-[#07162F]/50" />
         <div className="relative z-10 mx-auto max-w-5xl">
           <Link
             to={`/invite/${encodeURIComponent(token)}`}

@@ -34,7 +34,7 @@ test.describe("Royal Seventeen End-to-End", () => {
       page.getByText("This invitation is exclusively reserved for Miss Sophia Example."),
     ).toBeVisible();
     await expect(page.getByText("Monday, 21 December 2026")).toBeVisible();
-    await expect(page.getByText("2:30 PM")).toBeVisible();
+    await expect(page.getByText("2:30 PM", { exact: true })).toBeVisible();
     await expect(page.getByText("Sky View Lounge")).toBeVisible();
     await expect(page.getByRole("heading", { name: "Chic en Blanc" })).toBeVisible();
 

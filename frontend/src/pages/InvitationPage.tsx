@@ -13,12 +13,25 @@ import {
   Sparkles,
 } from "lucide-react";
 import { EnvelopeExperience } from "../animations/EnvelopeExperience";
-import { AgateBackdrop } from "../components/AgateBackdrop";
 import { LiveCountdown } from "../components/LiveCountdown";
 import { RsvpSection } from "../components/RsvpSection";
 import { SilverDivider } from "../components/SilverDivider";
 import { ApiError, publicApi } from "../services/api";
 import type { PublicGuest, PublicInvitationResponse } from "../types/api";
+import agateHero from "../assets/luxury/agate-hero.webp";
+import agateCard from "../assets/luxury/agate-card.webp";
+import silverCrown from "../assets/luxury/silver-crown.webp";
+
+function splitOrdinal(age: number): { num: string; suffix: string } {
+  const mod100 = age % 100;
+  let suffix = "TH";
+  if (mod100 < 11 || mod100 > 13) {
+    if (age % 10 === 1) suffix = "ST";
+    else if (age % 10 === 2) suffix = "ND";
+    else if (age % 10 === 3) suffix = "RD";
+  }
+  return { num: String(age), suffix };
+}
 
 export const InvitationPage: React.FC = () => {
   const { token = "" } = useParams();
@@ -93,10 +106,15 @@ export const InvitationPage: React.FC = () => {
   if (error || !data) {
     return (
       <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#07162F] px-5 py-16 text-white">
-        <AgateBackdrop variant="hero" className="absolute inset-0 h-full w-full opacity-90" />
+        <img
+          src={agateHero}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-85"
+        />
         <div
           data-testid="invitation-error"
-          className="relative z-10 max-w-md rounded-2xl border border-[#C0C0C0]/40 bg-[#07162F]/80 p-8 text-center backdrop-blur-md shadow-2xl sm:p-10"
+          className="relative z-10 max-w-md rounded-2xl border border-[#C0C0C0]/45 bg-[#07162F]/80 p-8 text-center shadow-2xl backdrop-blur-md sm:p-10"
         >
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-[#C0C0C0]/50 bg-white/5">
             <Lock className="h-6 w-6 text-[#E7EBF2]" aria-hidden="true" />
@@ -117,6 +135,12 @@ export const InvitationPage: React.FC = () => {
   }
 
   const { guest, event, texts, rsvp, server_time } = data;
+  const ord = splitOrdinal(event.age);
+  const startDate = new Date(event.start_iso);
+  const weekdayUpper = startDate.toLocaleDateString("en-US", { weekday: "long", timeZone: event.timezone }).toUpperCase();
+  const monthUpper = startDate.toLocaleDateString("en-US", { month: "long", timeZone: event.timezone }).toUpperCase();
+  const dayNum = startDate.toLocaleDateString("en-US", { day: "numeric", timeZone: event.timezone });
+  const yearNum = startDate.toLocaleDateString("en-US", { year: "numeric", timeZone: event.timezone });
 
   return (
     <>
@@ -130,104 +154,155 @@ export const InvitationPage: React.FC = () => {
         />
       )}
 
-      <div className="min-h-screen bg-[#E7EBF2] pb-16 pt-0 sm:px-4 sm:py-10">
+      <div className="min-h-screen bg-[#07162F] bg-[radial-gradient(ellipse_at_top,_#102E63_0%,_#07162F_65%)] pb-16 pt-0 sm:px-4 sm:py-10">
         {guest.is_test && (
-          <div className="mx-auto mb-4 max-w-[780px] rounded-lg border border-[#0F52BA]/30 bg-[#002366] px-4 py-2.5 text-center text-xs font-medium tracking-wide text-[#E7EBF2] sm:rounded-xl">
+          <div className="mx-auto mb-4 max-w-[780px] rounded-lg border border-[#C0C0C0]/35 bg-[#0B2352]/90 px-4 py-2.5 text-center text-xs font-medium tracking-wide text-[#E7EBF2] backdrop-blur sm:rounded-xl">
             Sample Preview Invitation — Responses here do not affect live attendance statistics.
           </div>
         )}
 
-        {/* Long Vertical Luxury Invitation Composition */}
+        {/* Long Vertical Luxury Couture Invitation Composition */}
         <motion.main
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="silver-border-card relative mx-auto max-w-[780px] overflow-hidden bg-white sm:rounded-3xl"
+          className="relative mx-auto max-w-[780px] overflow-hidden border border-[#C0C0C0]/45 bg-white shadow-[0_32px_90px_-18px_rgba(0,0,0,0.75)] sm:rounded-3xl"
         >
-          {/* ================= HERO SECTION ================= */}
-          <header className="relative overflow-hidden bg-[#07162F] px-6 pb-20 pt-14 text-center text-white sm:px-12 sm:pb-24 sm:pt-18">
-            <AgateBackdrop variant="hero" className="absolute inset-0 h-full w-full" />
+          {/* ================= HERO SECTION (Blue Agate & Silver Geode Starlight) ================= */}
+          <header className="relative min-h-[600px] overflow-hidden bg-[#081F4A] px-6 pb-16 pt-14 text-center text-white sm:min-h-[680px] sm:px-14 sm:pb-20 sm:pt-18">
+            <img
+              src={agateHero}
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover object-left select-none"
+            />
+            {/* Gentle readability vignette on the right side without hiding the left agate crystal */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-[#071C44]/35 to-[#071C44]/65"
+            />
+            {/* Delicate silver inset couture frame */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-4 rounded-2xl border border-white/20 sm:inset-6"
+            />
 
-            <div className="relative z-10 mx-auto max-w-lg">
-              <div className="mb-4 flex items-center justify-center gap-2">
-                <span className="text-[11px] font-medium tracking-[0.34em] text-[#E7EBF2]/85 uppercase">
-                  {event.subtitle}
-                </span>
-              </div>
-
-              {/* Decorative 17 */}
-              <div className="relative my-3 inline-flex items-center justify-center">
-                <span
-                  aria-hidden="true"
-                  className="font-display silver-foil-text select-none text-[7.2rem] font-normal leading-none tracking-[0.06em] sm:text-[9.5rem]"
-                >
-                  {event.age}
-                </span>
-              </div>
-
-              <p className="font-script -mt-3 text-3xl text-[#E7EBF2] sm:text-4xl">
-                {event.celebrant_name}&rsquo;s {event.age_ordinal} Birthday
+            <div className="relative z-10 mx-auto max-w-md pl-8 sm:pl-24">
+              <p className="text-[11px] font-medium tracking-[0.34em] text-[#E7EBF2] uppercase drop-shadow">
+                You Are Invited To The
               </p>
 
-              <h1 className="font-display mt-3 text-3xl font-light tracking-[0.22em] text-white uppercase sm:text-4xl">
-                {event.title}
+              {/* Dramatic Serif 17 + Superscript TH */}
+              <div className="mt-3 flex items-start justify-center">
+                <span className="font-display silver-foil-text text-[6.8rem] font-semibold leading-[0.88] tracking-tight drop-shadow-[0_10px_24px_rgba(0,0,0,0.45)] sm:text-[8.8rem]">
+                  {ord.num}
+                </span>
+                <span className="font-display silver-foil-text mt-2 ml-1 text-2xl font-semibold tracking-widest sm:mt-3 sm:text-3xl">
+                  {ord.suffix}
+                </span>
+              </div>
+
+              {/* Flowing Calligraphic "Birthday" + Glowing Silver Light Flare */}
+              <p className="font-script -mt-2 text-6xl font-normal leading-none text-white drop-shadow-[0_4px_18px_rgba(192,216,255,0.45)] sm:text-7xl">
+                Birthday
+              </p>
+              <div
+                aria-hidden="true"
+                className="mx-auto my-3 h-[2px] w-52 bg-gradient-to-r from-transparent via-white to-transparent opacity-90 shadow-[0_0_16px_3px_rgba(255,255,255,0.75)]"
+              />
+
+              <p className="mt-4 text-[11px] font-medium tracking-[0.32em] text-[#E7EBF2]/90 uppercase">
+                Celebration Of
+              </p>
+
+              <h1 className="font-script mt-2 text-6xl font-normal leading-tight text-white drop-shadow-[0_4px_20px_rgba(192,216,255,0.5)] sm:text-7xl">
+                {event.celebrant_name}
               </h1>
 
-              <SilverDivider dark className="mx-auto mt-7 max-w-xs" />
+              <p className="mt-1 text-[10px] font-medium tracking-[0.36em] text-[#C0C0C0] uppercase">
+                {event.title} &bull; {event.subtitle}
+              </p>
 
               {event.has_portrait && (
-                <div className="mt-8 flex justify-center">
-                  <div className="rounded-full border-2 border-[#E7EBF2]/65 p-1.5 shadow-2xl">
+                <div className="mt-7 flex justify-center">
+                  <div className="rounded-full border-2 border-[#E7EBF2]/80 p-1.5 shadow-[0_0_30px_rgba(255,255,255,0.22)]">
                     <img
                       src={`/api/v1/invitations/${encodeURIComponent(token)}/portrait`}
                       alt={`Portrait of ${event.celebrant_name}`}
                       loading="eager"
-                      className="h-36 w-36 rounded-full object-cover sm:h-44 sm:w-44"
+                      className="h-32 w-32 rounded-full object-cover sm:h-40 sm:w-40"
                     />
                   </div>
                 </div>
               )}
+
+              {/* Classic Editorial Date Bar (inspired by Image 1) */}
+              <div className="mt-8 inline-block rounded-xl border border-white/20 bg-[#07162F]/40 px-5 py-3.5 backdrop-blur-xs">
+                <p className="text-[11px] font-semibold tracking-[0.34em] text-[#E7EBF2] uppercase">
+                  {monthUpper} {yearNum}
+                </p>
+                <div className="mt-1.5 flex items-center justify-center gap-3.5 text-white">
+                  <span className="text-xs font-medium tracking-[0.2em] uppercase">{weekdayUpper}</span>
+                  <span className="h-7 w-px bg-white/55" aria-hidden="true" />
+                  <span className="font-display text-4xl font-semibold leading-none">{dayNum}</span>
+                  <span className="h-7 w-px bg-white/55" aria-hidden="true" />
+                  <span className="text-xs font-medium tracking-[0.16em] uppercase">AT {event.time_display}</span>
+                </div>
+              </div>
             </div>
           </header>
 
-          {/* ================= PERSONALISED GREETING ================= */}
+          {/* ================= PERSONALISED GREETING (Shades of Blue Agate Stationery Card) ================= */}
           <section
             aria-labelledby="greeting-heading"
-            className="relative px-6 py-12 text-center sm:px-14 sm:py-16"
+            className="relative overflow-hidden px-6 py-20 text-center sm:px-14 sm:py-24"
+            style={{
+              backgroundImage: `url(${agateCard})`,
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+            }}
           >
-            <p className="text-[11px] font-semibold tracking-[0.32em] text-[#0F52BA] uppercase">
-              Personal Invitation
-            </p>
-            <h2
-              id="greeting-heading"
-              data-testid="guest-display-name"
-              className="font-display silver-foil-dark-text mt-4 text-4xl font-semibold tracking-wide sm:text-5xl"
-            >
-              {guest.display_name}
-            </h2>
+            <div className="relative z-10 mx-auto max-w-lg rounded-2xl border border-white/75 bg-white/78 px-6 py-10 shadow-[0_20px_50px_-20px_rgba(7,22,47,0.22)] backdrop-blur-md sm:px-10 sm:py-12">
+              <img
+                src={silverCrown}
+                alt=""
+                aria-hidden="true"
+                className="mx-auto mb-3 h-10 object-contain opacity-90 mix-blend-multiply"
+              />
+              <p className="text-[11px] font-semibold tracking-[0.34em] text-[#0F52BA] uppercase">
+                Personal Invitation
+              </p>
+              <h2
+                id="greeting-heading"
+                data-testid="guest-display-name"
+                className="font-display silver-foil-dark-text mt-3 text-4xl font-semibold tracking-wide sm:text-5xl"
+              >
+                {guest.display_name}
+              </h2>
 
-            <SilverDivider className="mx-auto my-6 max-w-xs" />
+              <SilverDivider className="mx-auto my-6 max-w-xs" />
 
-            <p className="font-display mx-auto max-w-xl text-xl italic leading-relaxed text-[#002366] sm:text-2xl">
-              &ldquo;{texts.exclusive}&rdquo;
-            </p>
-            <p className="mx-auto mt-5 max-w-lg text-sm leading-7 text-[#07162F]/80 sm:text-base">
-              {texts.message}
-            </p>
+              <p className="font-display mx-auto max-w-md text-xl italic leading-relaxed text-[#002366] sm:text-2xl">
+                &ldquo;{texts.exclusive}&rdquo;
+              </p>
+              <p className="mx-auto mt-5 max-w-md text-sm leading-7 text-[#07162F]/85 sm:text-base">
+                {texts.message}
+              </p>
+            </div>
           </section>
 
           {/* ================= EVENT INFORMATION (4 SECTIONS) ================= */}
           <section
             aria-labelledby="details-heading"
-            className="bg-[#F7F9FC] px-6 py-12 sm:px-12 sm:py-16"
+            className="bg-[#F4F7FC] px-6 py-14 sm:px-12 sm:py-16"
           >
             <div className="text-center">
-              <p className="text-[11px] font-semibold tracking-[0.3em] text-[#0F52BA] uppercase">
+              <p className="text-[11px] font-semibold tracking-[0.32em] text-[#0F52BA] uppercase">
                 Celebration Details
               </p>
               <h2
                 id="details-heading"
-                className="font-display mt-2 text-3xl font-medium text-[#002366] sm:text-4xl"
+                className="font-display mt-2 text-3xl font-semibold text-[#002366] sm:text-4xl"
               >
                 An Afternoon to Remember
               </h2>
@@ -235,8 +310,8 @@ export const InvitationPage: React.FC = () => {
 
             <div className="mt-9 grid gap-4 sm:grid-cols-2">
               {/* Date */}
-              <div className="rounded-2xl border border-[#C0C0C0]/50 bg-white p-6 text-center shadow-sm">
-                <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-[#002366]/8 text-[#002366]">
+              <div className="rounded-2xl border border-[#C0C0C0]/60 bg-white p-6 text-center shadow-[0_10px_28px_-14px_rgba(0,35,102,0.18)]">
+                <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full border border-[#002366]/15 bg-[#002366]/6 text-[#002366]">
                   <Calendar className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <p className="mt-4 text-[10px] font-semibold tracking-[0.28em] text-[#0F52BA] uppercase">
@@ -248,8 +323,8 @@ export const InvitationPage: React.FC = () => {
               </div>
 
               {/* Time */}
-              <div className="rounded-2xl border border-[#C0C0C0]/50 bg-white p-6 text-center shadow-sm">
-                <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-[#002366]/8 text-[#002366]">
+              <div className="rounded-2xl border border-[#C0C0C0]/60 bg-white p-6 text-center shadow-[0_10px_28px_-14px_rgba(0,35,102,0.18)]">
+                <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full border border-[#002366]/15 bg-[#002366]/6 text-[#002366]">
                   <Clock className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <p className="mt-4 text-[10px] font-semibold tracking-[0.28em] text-[#0F52BA] uppercase">
@@ -262,8 +337,8 @@ export const InvitationPage: React.FC = () => {
               </div>
 
               {/* Venue */}
-              <div className="rounded-2xl border border-[#C0C0C0]/50 bg-white p-6 text-center shadow-sm">
-                <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-[#002366]/8 text-[#002366]">
+              <div className="rounded-2xl border border-[#C0C0C0]/60 bg-white p-6 text-center shadow-[0_10px_28px_-14px_rgba(0,35,102,0.18)]">
+                <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full border border-[#002366]/15 bg-[#002366]/6 text-[#002366]">
                   <MapPin className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <p className="mt-4 text-[10px] font-semibold tracking-[0.28em] text-[#0F52BA] uppercase">
@@ -289,8 +364,8 @@ export const InvitationPage: React.FC = () => {
               </div>
 
               {/* Dress code */}
-              <div className="rounded-2xl border border-[#C0C0C0]/50 bg-white p-6 text-center shadow-sm">
-                <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-[#002366]/8 text-[#002366]">
+              <div className="rounded-2xl border border-[#C0C0C0]/60 bg-white p-6 text-center shadow-[0_10px_28px_-14px_rgba(0,35,102,0.18)]">
+                <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full border border-[#002366]/15 bg-[#002366]/6 text-[#002366]">
                   <Shirt className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <p className="mt-4 text-[10px] font-semibold tracking-[0.28em] text-[#0F52BA] uppercase">
@@ -309,7 +384,7 @@ export const InvitationPage: React.FC = () => {
             aria-labelledby="dresscode-heading"
             className="relative overflow-hidden bg-white px-6 py-14 text-center sm:px-14 sm:py-16"
           >
-            <div className="mx-auto max-w-xl rounded-2xl border border-[#C0C0C0]/65 bg-gradient-to-b from-white via-[#F9FBFE] to-[#E7EBF2]/55 p-8 shadow-inner sm:p-10">
+            <div className="mx-auto max-w-xl rounded-2xl border border-[#C0C0C0]/70 bg-gradient-to-b from-white via-[#F9FBFE] to-[#E7EBF2]/65 p-8 shadow-inner sm:p-10">
               <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full border border-[#C0C0C0] bg-white text-[#002366] shadow-sm">
                 <Sparkles className="h-5 w-5" aria-hidden="true" />
               </div>
@@ -326,7 +401,6 @@ export const InvitationPage: React.FC = () => {
               <p className="text-sm leading-7 text-[#07162F]/80">
                 {event.dress_code_description}
               </p>
-              {/* Subtle colour palette swatches */}
               <div className="mt-6 flex items-center justify-center gap-3" aria-label="Suggested colour palette">
                 {[
                   { name: "Pure White", hex: "#FFFFFF" },
@@ -349,7 +423,7 @@ export const InvitationPage: React.FC = () => {
           {/* ================= LIVE COUNTDOWN ================= */}
           <section
             aria-labelledby="countdown-heading"
-            className="bg-[#F7F9FC] px-6 py-12 sm:px-12 sm:py-16"
+            className="bg-[#F4F7FC] px-6 py-12 sm:px-12 sm:py-16"
           >
             <div className="text-center">
               <p className="text-[11px] font-semibold tracking-[0.3em] text-[#0F52BA] uppercase">
@@ -357,7 +431,7 @@ export const InvitationPage: React.FC = () => {
               </p>
               <h2
                 id="countdown-heading"
-                className="font-display mt-2 text-3xl font-medium text-[#002366] sm:text-4xl"
+                className="font-display mt-2 text-3xl font-semibold text-[#002366] sm:text-4xl"
               >
                 Until the Celebration Begins
               </h2>
@@ -386,30 +460,38 @@ export const InvitationPage: React.FC = () => {
             />
 
             {/* ================= WISHLIST CTA ================= */}
-            <div className="mt-10 rounded-2xl border border-[#C0C0C0]/55 bg-gradient-to-r from-[#07162F] via-[#002366] to-[#0F52BA] p-7 text-center text-white shadow-lg sm:p-9">
-              <p className="text-[10px] font-medium tracking-[0.3em] text-[#E7EBF2]/75 uppercase">
-                Gift Inspiration
-              </p>
-              <h3 className="font-display mt-2 text-2xl font-light tracking-wide sm:text-3xl">
-                Curated Birthday Wishlist
-              </h3>
-              <p className="mx-auto mt-2 max-w-md text-xs leading-relaxed text-[#E7EBF2]/80 sm:text-sm">
-                Your presence is the greatest gift. If you would also like a little inspiration, explore the curated wishlist.
-              </p>
-              <Link
-                to={`/invite/${encodeURIComponent(token)}/wishlist`}
-                data-testid="wishlist-link"
-                className="mt-5 inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#E7EBF2]/70 bg-white px-7 py-2.5 text-xs font-semibold tracking-[0.2em] text-[#002366] uppercase shadow transition hover:bg-[#E7EBF2]"
-              >
-                <Gift className="h-4 w-4" aria-hidden="true" />
-                <span>My Wishlist</span>
-              </Link>
+            <div className="relative mt-10 overflow-hidden rounded-2xl border border-[#C0C0C0]/60 bg-[#07162F] p-7 text-center text-white shadow-xl sm:p-9">
+              <img
+                src={agateHero}
+                alt=""
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 h-full w-full object-cover object-left opacity-80"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-[#07162F]/55" />
+              <div className="relative z-10">
+                <p className="text-[10px] font-medium tracking-[0.32em] text-[#E7EBF2]/85 uppercase">
+                  Gift Inspiration
+                </p>
+                <h3 className="font-display mt-2 text-2xl font-normal tracking-wide sm:text-3xl">
+                  Curated Birthday Wishlist
+                </h3>
+                <p className="mx-auto mt-2 max-w-md text-xs leading-relaxed text-[#E7EBF2]/85 sm:text-sm">
+                  Your presence is the greatest gift. If you would also like a little inspiration, explore the curated wishlist.
+                </p>
+                <Link
+                  to={`/invite/${encodeURIComponent(token)}/wishlist`}
+                  data-testid="wishlist-link"
+                  className="mt-5 inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#E7EBF2]/80 bg-white px-7 py-2.5 text-xs font-semibold tracking-[0.2em] text-[#002366] uppercase shadow-lg transition hover:bg-[#E7EBF2]"
+                >
+                  <Gift className="h-4 w-4" aria-hidden="true" />
+                  <span>My Wishlist</span>
+                </Link>
+              </div>
             </div>
           </div>
 
           {/* ================= FOOTER ================= */}
-          <footer className="relative overflow-hidden bg-[#07162F] px-6 pb-10 pt-14 text-center text-[#E7EBF2]/80">
-            <AgateBackdrop variant="corner-bottom" className="absolute inset-x-0 bottom-0 h-32 w-full opacity-55" />
+          <footer className="relative overflow-hidden bg-[#07162F] px-6 pb-10 pt-12 text-center text-[#E7EBF2]/80">
             <div className="relative z-10 mx-auto max-w-md space-y-3">
               {event.contact_information && (
                 <p className="text-xs leading-relaxed text-white/90">{event.contact_information}</p>

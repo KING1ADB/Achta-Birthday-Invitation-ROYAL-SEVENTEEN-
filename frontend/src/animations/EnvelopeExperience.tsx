@@ -1,6 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { AgateBackdrop } from "../components/AgateBackdrop";
+import envelopeBackdrop from "../assets/luxury/envelope-backdrop.webp";
+import silverCrown from "../assets/luxury/silver-crown.webp";
+import linenBlue from "../assets/luxury/linen-blue.webp";
+import silverWaxSeal from "../assets/luxury/silver-wax-seal.webp";
+import agateCard from "../assets/luxury/agate-card.webp";
 
 interface EnvelopeExperienceProps {
   guestName: string;
@@ -27,9 +31,9 @@ export const EnvelopeExperience: React.FC<EnvelopeExperienceProps> = ({
     if (!started) return undefined;
     setStage("unsealing");
     const t1 = window.setTimeout(() => setStage("opening"), 380);
-    const t2 = window.setTimeout(() => setStage("rising"), 980);
-    const t3 = window.setTimeout(() => setStage("expanding"), 1680);
-    const t4 = window.setTimeout(() => onOpened(), 2250);
+    const t2 = window.setTimeout(() => setStage("rising"), 1020);
+    const t3 = window.setTimeout(() => setStage("expanding"), 1780);
+    const t4 = window.setTimeout(() => onOpened(), 2380);
     return () => {
       window.clearTimeout(t1);
       window.clearTimeout(t2);
@@ -61,202 +65,231 @@ export const EnvelopeExperience: React.FC<EnvelopeExperienceProps> = ({
   return (
     <motion.div
       initial={{ opacity: 1 }}
-      animate={{
-        opacity: isExpanding ? 0 : 1,
-        backgroundColor: isExpanding ? "#F7F9FC" : "#07162F",
-      }}
-      transition={{ duration: 0.55, ease: [0.4, 0, 0.2, 1] }}
-      className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden px-4 py-8"
+      animate={{ opacity: isExpanding ? 0 : 1 }}
+      transition={{ duration: 0.6, ease: [0.4, 0, 0.2, 1] }}
+      className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-[#F5F6F9] px-5 py-8"
       role="dialog"
       aria-modal="true"
       aria-label="Personalised birthday invitation envelope"
     >
-      {/* Blue agate ambient backdrop */}
-      <motion.div
-        animate={{ opacity: isExpanding ? 0 : 1 }}
-        transition={{ duration: 0.5 }}
-        className="absolute inset-0"
-      >
-        <AgateBackdrop variant="hero" className="h-full w-full" />
-      </motion.div>
+      {/* Fine-art cotton watercolor paper backdrop with blue botanical washes */}
+      <img
+        src={envelopeBackdrop}
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center select-none"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/15 via-transparent to-white/15"
+      />
 
       {/* Discreet skip button */}
       <button
         type="button"
         onClick={onOpened}
-        className="absolute right-5 top-5 z-30 rounded-full border border-white/20 bg-white/5 px-4 py-1.5 text-xs tracking-[0.2em] text-[#E7EBF2]/80 uppercase backdrop-blur-sm transition hover:border-white/40 hover:bg-white/10 hover:text-white"
+        className="absolute right-4 top-4 z-40 rounded-full border border-[#002366]/20 bg-white/75 px-4 py-1.5 text-[11px] font-medium tracking-[0.2em] text-[#002366]/80 uppercase shadow-sm backdrop-blur-md transition hover:border-[#002366]/45 hover:bg-white hover:text-[#002366]"
       >
         Skip animation
       </button>
 
-      {/* Subtle header above envelope */}
-      <motion.div
-        animate={{ opacity: isCardRising ? 0 : 1, y: isCardRising ? -16 : 0 }}
-        transition={{ duration: 0.45 }}
-        className="relative z-10 mb-8 text-center"
-      >
-        <p className="text-[11px] font-medium tracking-[0.35em] text-[#E7EBF2]/75 uppercase">
-          Private Invitation
-        </p>
-        <h1 className="font-display mt-2 text-2xl font-light tracking-[0.16em] text-white sm:text-3xl">
-          {eventTitle}
-        </h1>
-      </motion.div>
-
-      {/* Interactive 3D Envelope */}
+      {/* Main Envelope Composition */}
       <div
         role="button"
         tabIndex={0}
         onClick={handleOpen}
         onKeyDown={handleKeyDown}
         aria-label="Tap to open your invitation"
-        className="group relative z-20 w-full max-w-[360px] cursor-pointer select-none sm:max-w-[430px]"
-        style={{ perspective: "1400px" }}
+        className="group relative z-20 mt-6 w-full max-w-[350px] cursor-pointer select-none sm:max-w-[440px]"
+        style={{ perspective: "1600px" }}
       >
+        {/* Photorealistic Metallic Silver Royal Crown resting above envelope */}
         <motion.div
           animate={{
-            scale: isExpanding ? 1.18 : 1,
-            y: isExpanding ? 24 : 0,
+            y: isFlapOpen ? -14 : 0,
+            opacity: isCardRising ? 0 : 1,
+            scale: isFlapOpen ? 0.96 : 1,
           }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="relative aspect-[1.45/1] w-full"
+          className="pointer-events-none relative z-10 mx-auto -mb-[6%] flex w-[56%] justify-center sm:w-[52%]"
         >
-          {/* Ambient glow under envelope */}
+          <img
+            src={silverCrown}
+            alt=""
+            aria-hidden="true"
+            className="w-full object-contain mix-blend-multiply drop-shadow-[0_6px_12px_rgba(7,22,47,0.18)]"
+          />
+        </motion.div>
+
+        {/* 3D Royal-Blue Cotton Linen Envelope */}
+        <motion.div
+          animate={{
+            scale: isExpanding ? 1.15 : 1,
+            y: isExpanding ? 26 : 0,
+          }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="relative aspect-[1.46/1] w-full"
+        >
+          {/* Realistic soft ground shadow on the watercolor paper */}
           <div
             aria-hidden="true"
-            className="absolute -inset-4 rounded-2xl bg-[#0F52BA]/25 blur-2xl transition duration-500 group-hover:bg-[#0F52BA]/40"
+            className="absolute -bottom-3.5 inset-x-3 h-8 rounded-[50%] bg-[#07162F]/35 blur-xl transition duration-500 group-hover:bg-[#07162F]/45"
           />
 
-          {/* Envelope back body */}
-          <div className="envelope-paper relative h-full w-full overflow-visible rounded-lg border border-[#C0C0C0]/40 shadow-[0_30px_70px_-15px_rgba(0,0,0,0.75)]">
-            {/* Inner metallic frame */}
-            <div className="pointer-events-none absolute inset-2.5 rounded border border-[#E7EBF2]/20" />
+          {/* Envelope Outer Shell (Real Royal Linen Texture) */}
+          <div
+            className="relative h-full w-full overflow-visible rounded-[4px] shadow-[0_22px_45px_-12px_rgba(7,22,47,0.55),0_4px_12px_rgba(7,22,47,0.28)]"
+            style={{
+              backgroundImage: `url(${linenBlue})`,
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+            }}
+          >
+            {/* Subtle interior silver-pearl envelope liner (visible when flap lifts) */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-[3px] rounded-[2px] bg-gradient-to-b from-[#081F4A] via-[#0B2A63] to-[#06183A] shadow-inner"
+            />
 
-            {/* Rising Invitation Card */}
+            {/* Rising Personalised Blue-Agate Invitation Card */}
             <motion.div
-              initial={{ y: 0, opacity: 0.92, scale: 0.94 }}
+              initial={{ y: 0, opacity: 0, scale: 0.94 }}
               animate={
                 isExpanding
-                  ? { y: -155, opacity: 1, scale: 1.06 }
+                  ? { y: -175, opacity: 1, scale: 1.08 }
                   : isCardRising
-                    ? { y: -118, opacity: 1, scale: 0.98 }
-                    : { y: 0, opacity: 0, scale: 0.92 }
+                    ? { y: -132, opacity: 1, scale: 0.99 }
+                    : { y: 0, opacity: 0, scale: 0.94 }
               }
-              transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute inset-x-4 bottom-3 top-3 z-10 flex flex-col items-center justify-center rounded-md border border-[#C0C0C0]/70 bg-gradient-to-b from-white via-[#F9FBFE] to-[#E7EBF2] px-5 py-4 text-center shadow-2xl"
+              transition={{ duration: 0.78, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute inset-x-4 bottom-3 top-3 z-10 flex flex-col items-center justify-center overflow-hidden rounded-[4px] border border-[#C0C0C0]/80 px-5 py-4 text-center shadow-[0_18px_40px_rgba(7,22,47,0.35)]"
+              style={{
+                backgroundImage: `url(${agateCard})`,
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+              }}
             >
-              <div className="pointer-events-none absolute inset-2 rounded border border-[#002366]/15" />
-              <span className="font-display silver-foil-dark-text text-4xl font-semibold leading-none sm:text-5xl">
-                {age}
-              </span>
-              <span className="mt-1.5 text-[10px] font-medium tracking-[0.28em] text-[#002366]/70 uppercase">
-                {celebrantName}
-              </span>
-              <div className="silver-hairline-dark my-2.5 h-px w-20" />
-              <p className="font-display text-base italic text-[#07162F] sm:text-lg">
-                {guestName}
-              </p>
+              <div className="rounded bg-white/60 px-4 py-2.5 backdrop-blur-[2px]">
+                <p className="text-[9px] font-semibold tracking-[0.3em] text-[#002366]/80 uppercase">
+                  {eventTitle}
+                </p>
+                <p className="font-script mt-1 text-3xl leading-none text-[#002366] sm:text-4xl">
+                  {celebrantName}&rsquo;s {age}th
+                </p>
+                <div className="silver-hairline-dark mx-auto my-2 h-px w-16" />
+                <p className="font-display text-sm font-semibold tracking-wide text-[#07162F] sm:text-base">
+                  {guestName}
+                </p>
+              </div>
             </motion.div>
 
-            {/* Front pocket (left, right, bottom folds) */}
+            {/* Front Envelope Pocket (Real Linen Texture clipped into realistic left, right & bottom folds) */}
+            {/* Left fold */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 z-20 rounded-[4px]"
+              style={{
+                clipPath: "polygon(0 0, 50% 53%, 0 100%)",
+                backgroundImage: `linear-gradient(125deg, rgba(255,255,255,0.06) 0%, rgba(0,0,0,0.22) 100%), url(${linenBlue})`,
+                backgroundSize: "cover",
+              }}
+            />
+            {/* Right fold */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 z-20 rounded-[4px]"
+              style={{
+                clipPath: "polygon(100% 0, 50% 53%, 100% 100%)",
+                backgroundImage: `linear-gradient(235deg, rgba(255,255,255,0.04) 0%, rgba(0,0,0,0.28) 100%), url(${linenBlue})`,
+                backgroundSize: "cover",
+              }}
+            />
+            {/* Bottom fold */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 z-20 rounded-[4px]"
+              style={{
+                clipPath: "polygon(0 100%, 50% 48%, 100% 100%)",
+                backgroundImage: `linear-gradient(0deg, rgba(0,0,0,0.26) 0%, rgba(255,255,255,0.05) 75%, rgba(255,255,255,0.12) 100%), url(${linenBlue})`,
+                backgroundSize: "cover",
+                filter: "drop-shadow(0 -2px 4px rgba(0,0,0,0.35))",
+              }}
+            />
+
+            {/* Crisp paper crease hairline shadows */}
             <svg
               aria-hidden="true"
-              viewBox="0 0 400 275"
+              viewBox="0 0 400 274"
               preserveAspectRatio="none"
-              className="pointer-events-none absolute inset-0 z-20 h-full w-full rounded-lg"
+              className="pointer-events-none absolute inset-0 z-20 h-full w-full"
             >
-              <defs>
-                <linearGradient id="pocketLeft" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor="#07225A" />
-                  <stop offset="100%" stopColor="#001B4D" />
-                </linearGradient>
-                <linearGradient id="pocketBottom" x1="0" y1="1" x2="0" y2="0">
-                  <stop offset="0%" stopColor="#07162F" />
-                  <stop offset="100%" stopColor="#002366" />
-                </linearGradient>
-                <linearGradient id="pocketEdge" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stopColor="#C0C0C0" stopOpacity="0.2" />
-                  <stop offset="50%" stopColor="#FFFFFF" stopOpacity="0.7" />
-                  <stop offset="100%" stopColor="#C0C0C0" stopOpacity="0.2" />
-                </linearGradient>
-              </defs>
-              <polygon points="0,0 185,140 0,275" fill="url(#pocketLeft)" />
-              <polygon points="400,0 215,140 400,275" fill="url(#pocketLeft)" />
-              <polygon points="0,275 200,124 400,275" fill="url(#pocketBottom)" />
-              <polyline
-                points="0,275 200,124 400,275"
-                fill="none"
-                stroke="url(#pocketEdge)"
-                strokeWidth="1.2"
-              />
+              <line x1="0" y1="274" x2="200" y2="132" stroke="rgba(255,255,255,0.12)" strokeWidth="1" />
+              <line x1="400" y1="274" x2="200" y2="132" stroke="rgba(0,0,0,0.35)" strokeWidth="1" />
             </svg>
 
-            {/* Top 3D Envelope Flap */}
+            {/* 3D Rotating Triangular Top Flap (Real Linen Texture + Realistic Cast Shadow) */}
             <motion.div
               initial={{ rotateX: 0 }}
-              animate={{ rotateX: isFlapOpen ? -175 : 0 }}
-              transition={{ duration: 0.65, ease: [0.4, 0, 0.2, 1] }}
+              animate={{ rotateX: isFlapOpen ? -178 : 0 }}
+              transition={{ duration: 0.7, ease: [0.4, 0, 0.2, 1] }}
               style={{
                 transformOrigin: "top center",
                 transformStyle: "preserve-3d",
                 zIndex: isCardRising ? 5 : 25,
               }}
-              className="pointer-events-none absolute inset-x-0 top-0 h-[58%]"
+              className="pointer-events-none absolute inset-x-0 top-0 h-[62%]"
             >
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 400 160"
-                preserveAspectRatio="none"
-                className="h-full w-full drop-shadow-[0_12px_18px_rgba(0,0,0,0.45)]"
+              <div
+                className="h-full w-full"
+                style={{
+                  filter: isFlapOpen
+                    ? "drop-shadow(0 -4px 8px rgba(7,22,47,0.25))"
+                    : "drop-shadow(0 8px 12px rgba(4,12,28,0.62))",
+                }}
               >
-                <defs>
-                  <linearGradient id="flapGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#0B2E78" />
-                    <stop offset="100%" stopColor="#002366" />
-                  </linearGradient>
-                </defs>
-                <polygon points="0,0 400,0 200,152" fill="url(#flapGrad)" />
-                <polyline
-                  points="0,0 200,152 400,0"
-                  fill="none"
-                  stroke="#E7EBF2"
-                  strokeOpacity="0.55"
-                  strokeWidth="1.4"
+                <div
+                  className="h-full w-full rounded-t-[4px]"
+                  style={{
+                    clipPath: "polygon(0 0, 100% 0, 50% 96%)",
+                    backgroundImage: `linear-gradient(180deg, rgba(255,255,255,0.10) 0%, rgba(0,0,0,0.05) 55%, rgba(0,0,0,0.22) 100%), url(${linenBlue})`,
+                    backgroundSize: "cover",
+                    backgroundPosition: "top center",
+                  }}
                 />
-              </svg>
+              </div>
             </motion.div>
 
-            {/* Metallic Silver Wax Seal */}
+            {/* Photorealistic Molten Silver "17" Wax Seal */}
             <motion.div
               animate={
                 stage === "closed"
-                  ? { scale: 1, opacity: 1, y: 0 }
-                  : { scale: 1.18, opacity: 0, y: -12 }
+                  ? { scale: 1, opacity: 1, y: 0, rotate: 0 }
+                  : { scale: 1.16, opacity: 0, y: -14, rotate: -6 }
               }
-              transition={{ duration: 0.38, ease: "easeOut" }}
-              className="wax-seal-surface absolute left-1/2 top-[53%] z-30 flex h-[66px] w-[66px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/80 transition-transform duration-300 group-hover:scale-105 sm:h-[74px] sm:w-[74px]"
+              transition={{ duration: 0.4, ease: "easeOut" }}
+              className="pointer-events-none absolute left-1/2 top-[59%] z-30 h-[78px] w-[78px] -translate-x-1/2 -translate-y-1/2 transition-transform duration-300 group-hover:scale-105 sm:h-[90px] sm:w-[90px]"
             >
-              <div className="flex h-[54px] w-[54px] items-center justify-center rounded-full border border-[#002366]/25 sm:h-[60px] sm:w-[60px]">
-                <span className="font-display text-2xl font-semibold tracking-wider text-[#002366] sm:text-3xl">
-                  {age}
-                </span>
-              </div>
+              <img
+                src={silverWaxSeal}
+                alt={`Metallic silver wax seal stamped ${age}`}
+                className="h-full w-full object-contain drop-shadow-[0_8px_14px_rgba(3,10,24,0.72)]"
+              />
             </motion.div>
           </div>
         </motion.div>
       </div>
 
-      {/* Discreet instruction */}
+      {/* Discreet luxury caption */}
       <motion.div
         animate={{ opacity: stage === "closed" ? 1 : 0, y: stage === "closed" ? 0 : 12 }}
         transition={{ duration: 0.35 }}
-        className="relative z-10 mt-9 text-center"
+        className="relative z-20 mt-10 text-center"
       >
-        <p className="text-xs font-medium tracking-[0.26em] text-[#E7EBF2]/90 uppercase sm:text-sm">
+        <p className="rounded-full border border-[#002366]/15 bg-white/75 px-5 py-2 text-[11px] font-semibold tracking-[0.26em] text-[#002366] uppercase shadow-sm backdrop-blur-sm sm:text-xs">
           Tap to open your invitation.
         </p>
-        <p className="mt-2 font-display text-base italic text-[#C0C0C0]">
-          Prepared exclusively for {guestName}
+        <p className="font-display mt-3 text-lg italic text-[#07162F]/80">
+          Exclusively prepared for <span className="font-semibold text-[#002366]">{guestName}</span>
         </p>
       </motion.div>
     </motion.div>
