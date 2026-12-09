@@ -82,12 +82,38 @@ def _seed_initial_data(data: Data, tokens: TokenService, seed_sample: bool) -> N
             is_test=True,
         )
     )
-    sample_items = [
-        ("Sample — Silver Pendant Necklace", "Accessories", "A delicate sterling silver pendant — sample item for development preview. Replace before launch.", 45000.0, "High", 10),
-        ("Sample — Eau de Parfum Discovery Set", "Beauty", "A curated set of fresh floral and powdery fragrances — sample item for development preview.", 35000.0, "Medium", 20),
-        ("Sample — Hardcover Art & Fashion Book", "Books", "Coffee-table edition on contemporary design — sample item for development preview.", 25000.0, "Low", 30),
+    wishlist_items = [
+        # Fashion
+        ("New Balance Sneakers", "Fashion", "Preferably in blue.", None, "High", 10),
+        ("Veils (Modal & Jersey)", "Fashion", "Modal and jersey veils, preferably in many colours.", None, "High", 20),
+        ("Beautiful Hijabs", "Fashion", "Very beautiful, elegant hijabs.", None, "High", 30),
+        ("Cute Prayer Outfits", "Fashion", "Comfortable and cute prayer outfits.", None, "Medium", 40),
+        ("Daniel Caesar Shirt (Size M)", "Fashion", "A Daniel Caesar shirt in size M (taille M).", None, "Medium", 50),
+        ("Long Beautiful Skirts", "Fashion", "Long, flowing, beautiful skirts.", None, "Medium", 60),
+        ("Beautiful Top to Match My Skirt", "Fashion", "A beautiful top that goes well with long skirts.", None, "Medium", 70),
+        # Beauty
+        ("Good Perfume", "Beauty", "A lovely, long-lasting signature perfume.", None, "High", 80),
+        ("Skincare Products (x2 each)", "Beauty", "All my skincare products — two bottles each so I can keep them for long.", None, "High", 90),
+        ("Kiko Lip Gloss", "Beauty", "Kiko Milano lip gloss.", None, "Medium", 100),
+        # Accessories
+        ("Fine Jewelry (Earrings, Bracelet & Rings)", "Accessories", "Earrings, bracelet (gold or silver — I'm a silver girl though!), and cute, fine rings.", None, "High", 110),
+        ("Sac à Main (Handbag)", "Accessories", "A chic handbag (sac à main).", None, "Medium", 120),
+        ("Cute Phone Cases", "Accessories", "Cute phone cases.", None, "Low", 130),
+        # Electronics
+        ("Nintendo Switch Games", "Electronics", "Games for my Nintendo Switch.", None, "High", 140),
+        ("Ice Making Machine", "Electronics", "A compact ice making machine.", None, "Medium", 150),
+        # Books
+        ("The Hamilton Book", "Books", "The Hamilton book (Hamilton: The Revolution).", None, "Medium", 160),
+        # Experiences
+        ("Hamilton Performance by My Friends", "Experiences", "My friends should perform Hamilton for me — either Act 1 or Act 2, or both, because why not!", None, "High", 170),
+        ("Hamilton Monopoly Board Game", "Experiences", "Monopoly: Hamilton Edition board game.", None, "Medium", 180),
+        ("A Cute Handwritten Letter", "Experiences", "A heartfelt, good, cute personal letter.", None, "High", 190),
+        # Other
+        ("Bouquets of Flowers (No Roses!)", "Other", "Many types of flowers — I am not a fan of roses, so please no roses!", None, "High", 200),
+        ("Big Cute Coffee Mug with Glass Straws", "Other", "A big, cute mug specifically for drinking coffee, with glass straws.", None, "Medium", 210),
+        ("Small Doudou (Plushie)", "Other", "A cute small doudou.", None, "Low", 220),
     ]
-    for name, cat, desc, price, prio, order in sample_items:
+    for name, cat, desc, price, prio, order in wishlist_items:
         data.wishlist.append(
             WishItem(
                 item_id=data.next_item_id(),
