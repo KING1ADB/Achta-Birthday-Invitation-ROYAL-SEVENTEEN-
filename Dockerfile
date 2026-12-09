@@ -34,7 +34,6 @@ RUN useradd --create-home --shell /bin/bash appuser \
     && mkdir -p /data/backups /data/secrets /data/uploads \
     && chown -R appuser:appuser /app /data
 
-VOLUME ["/data"]
 EXPOSE 8000
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
