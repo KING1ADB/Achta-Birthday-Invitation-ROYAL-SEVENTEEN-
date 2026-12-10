@@ -479,9 +479,9 @@ export const WishlistTab: React.FC<WishlistTabProps> = ({ notify }) => {
               </div>
 
               <div>
-                <label className="block font-semibold text-[#002366]">Image URL (https://)</label>
+                <label className="block font-semibold text-[#002366]">Image URL (https:// or /wishlist/...)</label>
                 <input
-                  type="url"
+                  type="text"
                   value={editForm.image_url}
                   onChange={(e) => setEditForm({ ...editForm, image_url: e.target.value })}
                   placeholder="https://..."

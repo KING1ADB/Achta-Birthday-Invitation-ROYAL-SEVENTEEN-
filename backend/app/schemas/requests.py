@@ -108,10 +108,14 @@ class WishItemCreate(StrictModel):
 
     @field_validator("image_url", "purchase_url")
     @classmethod
-    def _https_only(cls, v: str) -> str:
-        if v and not v.lower().startswith("https://"):
+    def _https_only(cls, v: str, info) -> str:
+        if not v:
+            return v
+        if info.field_name == "image_url" and v.startswith("/wishlist/"):
+            return v
+        if not v.lower().startswith("https://"):
             raise ValueError("Links must start with https://")
-        return _unwrap_image_search_url(v) if v else v
+        return _unwrap_image_search_url(v)
 
 
 class WishItemUpdate(StrictModel):
@@ -129,10 +133,14 @@ class WishItemUpdate(StrictModel):
 
     @field_validator("image_url", "purchase_url")
     @classmethod
-    def _https_only(cls, v: str | None) -> str | None:
-        if v and not v.lower().startswith("https://"):
+    def _https_only(cls, v: str | None, info) -> str | None:
+        if not v:
+            return v
+        if info.field_name == "image_url" and v.startswith("/wishlist/"):
+            return v
+        if not v.lower().startswith("https://"):
             raise ValueError("Links must start with https://")
-        return _unwrap_image_search_url(v) if v else v
+        return _unwrap_image_search_url(v)
 
 
 class WishReorder(StrictModel):

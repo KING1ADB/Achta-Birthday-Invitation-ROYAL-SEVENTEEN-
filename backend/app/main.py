@@ -84,36 +84,35 @@ def _seed_initial_data(data: Data, tokens: TokenService, seed_sample: bool) -> N
     )
     wishlist_items = [
         # Fashion
-        ("New Balance Sneakers", "Fashion", "Preferably in blue.", None, "High", 10),
-        ("Veils (Modal & Jersey)", "Fashion", "Modal and jersey veils, preferably in many colours.", None, "High", 20),
-        ("Beautiful Hijabs", "Fashion", "Very beautiful, elegant hijabs.", None, "High", 30),
-        ("Cute Prayer Outfits", "Fashion", "Comfortable and cute prayer outfits.", None, "Medium", 40),
-        ("Daniel Caesar Shirt (Size M)", "Fashion", "A Daniel Caesar shirt in size M (taille M).", None, "Medium", 50),
-        ("Long Beautiful Skirts", "Fashion", "Long, flowing, beautiful skirts.", None, "Medium", 60),
-        ("Beautiful Top to Match My Skirt", "Fashion", "A beautiful top that goes well with long skirts.", None, "Medium", 70),
+        ("New Balance Sneakers", "Fashion", "Preferably in blue.", None, "High", 10, "/wishlist/new-balance.webp"),
+        ("Veils (Modal & Jersey)", "Fashion", "Modal and jersey veils, preferably in many colours.", None, "High", 20, "/wishlist/veils.webp"),
+        ("Beautiful Hijabs", "Fashion", "Very beautiful, elegant hijabs.", None, "High", 30, "/wishlist/hijabs.webp"),
+        ("Cute Prayer Outfits", "Fashion", "Comfortable and cute prayer outfits.", None, "Medium", 40, "/wishlist/prayer-outfits.webp"),
+        ("Daniel Caesar Shirt (Size M)", "Fashion", "A Daniel Caesar shirt in size M (taille M).", None, "Medium", 50, "/wishlist/daniel-caesar.webp"),
+        ("Long Beautiful Skirts", "Fashion", "Long, flowing, beautiful skirts.", None, "Medium", 60, "/wishlist/long-skirts.webp"),
+        ("Beautiful Top to Match My Skirt", "Fashion", "A beautiful top that goes well with long skirts.", None, "Medium", 70, "/wishlist/matching-top.webp"),
         # Beauty
-        ("Good Perfume", "Beauty", "A lovely, long-lasting signature perfume.", None, "High", 80),
-        ("Skincare Products (x2 each)", "Beauty", "All my skincare products — two bottles each so I can keep them for long.", None, "High", 90),
-        ("Kiko Lip Gloss", "Beauty", "Kiko Milano lip gloss.", None, "Medium", 100),
+        ("Good Perfume", "Beauty", "A lovely, long-lasting signature perfume.", None, "High", 80, "/wishlist/perfume.webp"),
+        ("Skincare Products (x2 each)", "Beauty", "All my skincare products — two bottles each so I can keep them for long.", None, "High", 90, "/wishlist/skincare.webp"),
+        ("Kiko Lip Gloss", "Beauty", "Kiko Milano lip gloss.", None, "Medium", 100, "/wishlist/kiko-gloss.webp"),
         # Accessories
-        ("Fine Jewelry (Earrings, Bracelet & Rings)", "Accessories", "Earrings, bracelet (gold or silver — I'm a silver girl though!), and cute, fine rings.", None, "High", 110),
-        ("Sac à Main (Handbag)", "Accessories", "A chic handbag (sac à main).", None, "Medium", 120),
-        ("Cute Phone Cases", "Accessories", "Cute phone cases.", None, "Low", 130),
+        ("Fine Jewelry (Earrings, Bracelet & Rings)", "Accessories", "Earrings, bracelet (gold or silver — I'm a silver girl though!), and cute, fine rings.", None, "High", 110, "/wishlist/jewelry.webp"),
+        ("Sac à Main (Handbag)", "Accessories", "A chic handbag (sac à main).", None, "Medium", 120, "/wishlist/handbag.webp"),
+        ("Cute Phone Cases", "Accessories", "Cute phone cases.", None, "Low", 130, "/wishlist/phone-cases.webp"),
         # Electronics
-        ("Nintendo Switch Games", "Electronics", "Games for my Nintendo Switch.", None, "High", 140),
-        ("Ice Making Machine", "Electronics", "A compact ice making machine.", None, "Medium", 150),
+        ("Nintendo Switch Games", "Electronics", "Games for my Nintendo Switch.", None, "High", 140, "/wishlist/switch-games.webp"),
+        ("Ice Making Machine", "Electronics", "A compact ice making machine.", None, "Medium", 150, "/wishlist/ice-maker.webp"),
         # Books
-        ("The Hamilton Book", "Books", "The Hamilton book (Hamilton: The Revolution).", None, "Medium", 160),
+        ("The Hamilton Book", "Books", "The Hamilton book (Hamilton: The Revolution).", None, "Medium", 160, "/wishlist/hamilton-book.webp"),
         # Experiences
-        ("Hamilton Performance by My Friends", "Experiences", "My friends should perform Hamilton for me — either Act 1 or Act 2, or both, because why not!", None, "High", 170),
-        ("Hamilton Monopoly Board Game", "Experiences", "Monopoly: Hamilton Edition board game.", None, "Medium", 180),
-        ("A Cute Handwritten Letter", "Experiences", "A heartfelt, good, cute personal letter.", None, "High", 190),
+        ("Hamilton Performance by My Friends", "Experiences", "My friends should perform Hamilton for me — either Act 1 or Act 2, or both, because why not!", None, "High", 170, ""),
+        ("Hamilton Monopoly Board Game", "Experiences", "Monopoly: Hamilton Edition board game.", None, "Medium", 180, "/wishlist/hamilton-monopoly.webp"),
+        ("A Cute Handwritten Letter", "Experiences", "A heartfelt, good, cute personal letter.", None, "High", 190, "/wishlist/handwritten-letter.webp"),
         # Other
-        ("Bouquets of Flowers (No Roses!)", "Other", "Many types of flowers — I am not a fan of roses, so please no roses!", None, "High", 200),
-        ("Big Cute Coffee Mug with Glass Straws", "Other", "A big, cute mug specifically for drinking coffee, with glass straws.", None, "Medium", 210),
-        ("Small Doudou (Plushie)", "Other", "A cute small doudou.", None, "Low", 220),
+        ("Bouquets of Flowers (No Roses!)", "Other", "Many types of flowers — I am not a fan of roses, so please no roses!", None, "High", 200, "/wishlist/bouquets.webp"),
+        ("Small Doudou (Plushie)", "Other", "A cute small doudou.", None, "Low", 220, "/wishlist/doudou.webp"),
     ]
-    for name, cat, desc, price, prio, order in wishlist_items:
+    for name, cat, desc, price, prio, order, img in wishlist_items:
         data.wishlist.append(
             WishItem(
                 item_id=data.next_item_id(),
@@ -122,6 +121,7 @@ def _seed_initial_data(data: Data, tokens: TokenService, seed_sample: bool) -> N
                 description=desc,
                 estimated_price=price,
                 currency="XAF",
+                image_url=img,
                 priority=prio,
                 display_order=order,
                 availability="Available",
@@ -130,6 +130,56 @@ def _seed_initial_data(data: Data, tokens: TokenService, seed_sample: bool) -> N
                 updated_at=now,
             )
         )
+
+
+DEFAULT_WISHLIST_IMAGES: dict[str, str] = {
+    "new balance": "/wishlist/new-balance.webp",
+    "veils": "/wishlist/veils.webp",
+    "hijabs": "/wishlist/hijabs.webp",
+    "prayer outfit": "/wishlist/prayer-outfits.webp",
+    "daniel caesar": "/wishlist/daniel-caesar.webp",
+    "skirt": "/wishlist/long-skirts.webp",
+    "top": "/wishlist/matching-top.webp",
+    "perfume": "/wishlist/perfume.webp",
+    "skincare": "/wishlist/skincare.webp",
+    "kiko": "/wishlist/kiko-gloss.webp",
+    "jewelry": "/wishlist/jewelry.webp",
+    "sac": "/wishlist/handbag.webp",
+    "phone case": "/wishlist/phone-cases.webp",
+    "switch": "/wishlist/switch-games.webp",
+    "ice making": "/wishlist/ice-maker.webp",
+    "hamilton book": "/wishlist/hamilton-book.webp",
+    "monopoly": "/wishlist/hamilton-monopoly.webp",
+    "letter": "/wishlist/handwritten-letter.webp",
+    "bouquet": "/wishlist/bouquets.webp",
+    "doudou": "/wishlist/doudou.webp",
+}
+
+
+def _backfill_wishlist_images(store: ExcelStore) -> None:
+    """Attach bundled wishlist images to existing items whose image_url is still empty."""
+    with store.transaction() as data:
+        updated = 0
+        for item in data.wishlist:
+            if item.image_url:
+                continue
+            low = item.name.lower()
+            # Match "top" before "skirt" because "Beautiful Top to Match My Skirt" contains both
+            if "top" in low:
+                item.image_url = "/wishlist/matching-top.webp"
+                item.updated_at = utc_now()
+                updated += 1
+                continue
+            for keyword, path in DEFAULT_WISHLIST_IMAGES.items():
+                if keyword in low:
+                    item.image_url = path
+                    item.updated_at = utc_now()
+                    updated += 1
+                    break
+        if updated:
+            store.add_log(data, "Wishlist Images Updated", "", f"Populated {updated} wishlist item image(s)", "System")
+        else:
+            store.skip_save()
 
 
 def _bootstrap_admin(settings: Settings, store: ExcelStore, creds: CredentialStore) -> None:
@@ -214,6 +264,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     async def lifespan(app: FastAPI):
         outcome = store.initialize(seed=lambda d: _seed_initial_data(d, tokens, cfg.seed_sample_data))
         log.info("Workbook initialised (%s): %s", outcome, cfg.workbook_path)
+        _backfill_wishlist_images(store)
         _bootstrap_admin(cfg, store, credentials)
         task: asyncio.Task | None = None
         if cfg.backup_interval_hours > 0 and cfg.environment != "test":
